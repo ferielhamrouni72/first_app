@@ -1,0 +1,16 @@
+<h1> La liste des taches à faire : </h1>
+<ul>
+    @for(todo of todos ; track todo.id ){
+        @if( todo.state!="complete"){
+            <li>{{todo.task}} 
+               <button (click)="supprimer(todo.id)"> SUPPRIMER </button>  
+                <button (click)="modifier(todo.id)"> MODIFIER  </button>  
+            </li> <br>
+
+        }
+    }
+</ul>
+<input [(ngModel)]="message" > <button (click)="ajouter()"> AJOUTER </button> <br> <br>
+<input [(ngModel)]="ntask" placeholder="Nouvelle tâche" />
+<button (click)="enregistrer()" >ENREGISTRER</button>
+
